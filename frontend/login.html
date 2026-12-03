@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Precious Mobile Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Precious Mobile Gallery home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Precious Mobile Gallery</span>
+    </a>
+  </header>
+
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button id="tab-login" class="tab" type="button" role="tab" aria-selected="true" aria-controls="login-form">Log in</button>
+        <button id="tab-register" class="tab" type="button" role="tab" aria-selected="false" aria-controls="register-form">Create account</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Log in to place orders and see your order history.</p>
+        <label>Email
+          <input name="email" type="text" autocomplete="username" required>
+          <small class="err" data-for="email"></small>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" required>
+          <small class="err" data-for="password"></small>
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-wide">Log in</button>
+        <p class="auth-switch">New here? <button type="button" class="link" data-switch="register">Create an account</button></p>
+      </form>
+
+      <form id="register-form" novalidate hidden>
+        <h1>Create your account</h1>
+        <p class="auth-sub">It takes a minute. You only need a name, email and password.</p>
+        <label>Full name
+          <input name="name" type="text" autocomplete="name" required>
+          <small class="err" data-for="name"></small>
+        </label>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required>
+          <small class="err" data-for="email"></small>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="new-password" minlength="6" required>
+          <small class="err" data-for="password"></small>
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-wide">Create account</button>
+        <p class="auth-switch">Already have an account? <button type="button" class="link" data-switch="login">Log in</button></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
