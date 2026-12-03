@@ -1,54 +1,56 @@
 # Precious Mobile Gallery
 
-Mobiles and all types of electronic instruments, an online shop built with Django, SQL (SQLite), HTML, CSS and JavaScript.
+A full stack e-commerce web app for a mobile and electronics shop, built with Django (JSON APIs), SQLite and a vanilla JavaScript frontend.
 
-**Owner:** Piyush Kharwar  
-**Address:** 150/1 Aanand Nagar, Chitwad Road, Indore (M.P.) 452001  
-**Phone:** 7509937602  
-**Instagram:** @preciousmobilegallery  
-(Edit these in `backend/config/settings.py` under `SHOP`.)
+## Features
+- User registration, login and logout
+- Product listing with category filter, search and sorting
+- Product detail page with specs
+- Shopping cart (saved in local storage) and checkout
+- "My orders" page for logged in users
+- Stock checks while placing an order
+- Django admin panel to manage products, prices, stock and orders
 
-## Folder structure
+## Tech Stack
+- **Backend:** Python, Django
+- **Frontend:** HTML, CSS, JavaScript
+- **Database:** SQLite (Category, Product, Order, OrderItem)
+- **Tools:** Git, GitHub, VS Code
 
+## Folder Structure
 ```
-PreciousMobileGallery/
-├── backend/            Django project (API, database models, admin panel)
-│   ├── config/         settings, urls
-│   └── shop/           models, views, admin, seed data
-├── frontend/           index.html, css/style.css, js/app.js
+precious_mobile/
+├── backend/          # Django project
+│   ├── config/       # settings, urls
+│   └── shop/         # models, views, admin, seed data
+├── frontend/         # index.html, login.html, css, js, images
 ├── requirements.txt
-├── run.bat             one click run on Windows
-└── run.sh              one click run on Mac or Linux
+├── run.bat           # one click run on Windows
+└── run.sh            # one click run on Mac / Linux
 ```
 
-## Run in VS Code
-
+## How to Run
 1. Install Python 3.10 or newer (tick "Add Python to PATH" while installing).
-2. In VS Code: File > Open Folder > select `PreciousMobileGallery`.
-3. Open the terminal (Ctrl + `) and run:
+2. Clone the repo and open the folder in VS Code:
+   ```bash
+   git clone https://github.com/choudharykuldeep602/precious_mobile.git
+   ```
+3. Open the terminal and run:
    - Windows: `run.bat`
-   - Mac or Linux: `./run.sh`
-4. Open http://127.0.0.1:8000 in the browser.
+   - Mac / Linux: `./run.sh`
 
-The script creates a virtual environment, installs Django, creates the database, adds sample products and starts the server.
+   The script creates a virtual environment, installs Django, creates the database, adds sample products and starts the server.
+4. Open `http://127.0.0.1:8000` in the browser.
 
-Later runs: press F5 in VS Code (config is in `.vscode/launch.json`), or run `cd backend` then `python manage.py runserver`.
+Always open the site from `http://127.0.0.1:8000`, because login cookies do not work from VS Code Live Server.
 
-## Login
+## Admin Panel
+Open `http://127.0.0.1:8000/admin/` and log in with the admin account created during setup.
 
-Open http://127.0.0.1:8000/login.html (or click "Log in" in the top bar). Create an account with name, email and password. Checkout needs a logged in user, and the cart is kept while you log in. "My orders" shows your past orders.
-Always open the site at http://127.0.0.1:8000, because login cookies do not work from VS Code Live Server.
-
-## Admin panel
-
-http://127.0.0.1:8000/admin/ with username `admin` and password `admin123`.
-Add products, change prices and stock, and see customer orders here. Change this password before showing the project publicly.
-
-## API
-
+## API Endpoints
 | Method | URL | Purpose |
 |--------|-----|---------|
-| GET | /api/shop/ | shop and owner details |
+| GET | /api/shop/ | shop details |
 | GET | /api/auth/me/ | who is logged in |
 | POST | /api/auth/register/ | create an account |
 | POST | /api/auth/login/ | log in |
@@ -56,11 +58,9 @@ Add products, change prices and stock, and see customer orders here. Change this
 | GET | /api/orders/mine/ | orders of the logged in user |
 | GET | /api/categories/ | all categories |
 | GET | /api/products/?category=&q=&sort= | list, search and sort products |
-| GET | /api/products/<id>/ | one product with specs |
+| GET | /api/products/&lt;id&gt;/ | one product with specs |
 | POST | /api/orders/ | place an order |
 
-## Resume points
-
-- Built a full stack e-commerce web app with Django REST style JSON APIs and a vanilla JavaScript frontend.
-- Designed the relational database (Category, Product, Order, OrderItem) with stock checks inside database transactions.
-- Implemented search, category filter, sorting, cart with local storage, and checkout validation.
+## Author
+**Kuldeep Choudhary**
+GitHub: [@choudharykuldeep602](https://github.com/choudharykuldeep602)
